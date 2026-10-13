@@ -11,7 +11,7 @@ export const contactDetails = {
     },
     {
       name: "Delhi Office",
-      address: "39, FIEE Complex, Govindpuri, South East Delhi, Delhi 110020",
+      address: "FLOOR 1, A-43, FIEE COMPLEX, OKHLA INDUSTRIAL AREA, PHASE 2, NEW DELHI, 110020.",
       mapsHref: "https://www.google.com/maps?q=28.5338551,77.2698201",
     },
   ],

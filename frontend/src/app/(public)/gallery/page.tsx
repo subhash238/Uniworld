@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import DealersPage from "./DealersPage";
+import PrintPress from "./DealersPage";
 
 export const metadata: Metadata = {
   title: "Authorized CCTV Dealers & Distributors | Bihar, Jharkhand & Nepal",
@@ -16,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <DealersPage />;
+  return <PrintPress />;
 }

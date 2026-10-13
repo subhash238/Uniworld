@@ -95,11 +95,14 @@ export default function Footer() {
           <div>
             <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-white">Explore</h3>
             <ul className="space-y-2.5 text-sm text-slate-400">
+              <li><Link href="/" className="transition-colors hover:text-white">Home</Link></li>
               <li><Link href="/products" className="transition-colors hover:text-white">Products</Link></li>
-              <li><Link href="/categories" className="transition-colors hover:text-white">Categories</Link></li>
-              <li><Link href="/dealers" className="transition-colors hover:text-white">Our dealers</Link></li>
+              {/* <li><Link href="/categories" className="transition-colors hover:text-white">Categories</Link></li> */}
+              {/* <li><Link href="/dealers" className="transition-colors hover:text-white">Our dealers</Link></li> */}
               <li><Link href="/support" className="transition-colors hover:text-white">Support</Link></li>
               <li><Link href="/contact" className="transition-colors hover:text-white">Contact</Link></li>
+              <li><Link href="/about" className="transition-colors hover:text-white">About</Link></li>
+              <li><Link href="/gallery" className="transition-colors hover:text-white">Gallery</Link></li>
             </ul>
           </div>
 
@@ -109,9 +112,9 @@ export default function Footer() {
               {categories.length > 0 ? categories.slice(0, 6).map((category) => (
                 <li key={category.id}><Link href={`/categories/${category.slug}`} className="transition-colors hover:text-white">{category.name}</Link></li>
               )) : (
-                <li><Link href="/categories" className="transition-colors hover:text-white">Browse all categories</Link></li>
+                <li></li>
               )}
-              {categories.length > 6 && <li><Link href="/categories" className="inline-flex items-center gap-1 text-[#f3a15e] hover:text-white">All categories <FiArrowUpRight size={13} /></Link></li>}
+              {categories.length > 6 && <li></li>}
             </ul>
           </div>
 

@@ -294,13 +294,13 @@ export default function CategoryDetailPage() {
                     className="group relative flex flex-col items-center justify-between border-r border-b border-gray-200 p-6 text-center transition-all duration-200 hover:shadow-lg hover:z-10 bg-white"
                   >
                     {/* Red New Ribbon */}
-                    {(idx < 3 || product.isFeatured) && (
+                    {/* {(idx < 3 || product.isFeatured) && (
                       <div className="absolute -left-12 top-3.5 z-20 w-32 -rotate-45 bg-[#e52d27] py-0.5 text-center shadow-sm pointer-events-none">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-white">
                           New
                         </span>
                       </div>
-                    )}
+                    )} */}
 
                     {/* Product Image Area */}
                     <div className="relative h-[160px] w-full flex items-center justify-center">
