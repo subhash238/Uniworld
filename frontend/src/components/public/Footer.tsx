@@ -135,9 +135,10 @@ export default function Footer() {
                 <li key={office.name} className="flex items-start gap-3">
                   <FiMapPin className="mt-0.5 shrink-0 text-[#f3a15e]" aria-hidden="true" />
                   <a href={office.mapsHref} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
-                    {office.name}<br />{office.address}
+                    {office.name}<br />{office.address} <br />{office.contact}
                   </a>
                 </li>
+                
               ))}
             </ul>
           </div>

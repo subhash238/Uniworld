@@ -324,6 +324,7 @@ export default function AboutPage() {
                 <div>
                   <h3 className="font-bold text-[#1b2a4a]">{office.name}</h3>
                   <address className="mt-1.5 text-sm not-italic leading-6 text-slate-600">{office.address}</address>
+                  {office.contact && <p className="mt-1 text-sm text-slate-600">{office.contact}</p>}
                   <a href={office.mapsHref} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-[#e31e24] hover:underline">Open map <ArrowUpRight size={14} aria-hidden="true" /></a>
                 </div>
               </div>

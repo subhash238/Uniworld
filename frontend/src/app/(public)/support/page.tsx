@@ -27,7 +27,7 @@ const supportChannels = [
   {
     title: "Call our team",
     description: "Talk directly with Uniworld about products or an existing enquiry.",
-    detail: "+91 92040 57803",
+    detail: "08069160400",
     href: "tel:+919204057803",
     action: "Call now",
     icon: FiPhone,

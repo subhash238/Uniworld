@@ -519,7 +519,7 @@ export default function ProductDetailPage() {
                 href="tel:+917360000121"
                 className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold text-[#1B2A4A] hover:text-[#FF6B00]"
               >
-                <FiPhone size={15} /> +91 73600 00121
+                <FiPhone size={15} /> 08069160400
               </a>
             </div>
           </aside>

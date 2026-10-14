@@ -302,7 +302,7 @@ export default function Navbar() {
               href="tel:+917360000121"
               className="flex items-center gap-1.5 transition-colors hover:text-[#f5a55f]"
             >
-              <FiPhone size={12} /> +91 73600 00121
+              <FiPhone size={12} /> 08069160400
             </a>
             <a
               href="https://wa.me/917360000121?text=Hello%20Uniworld"

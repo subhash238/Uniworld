@@ -1,8 +1,8 @@
 import { Contact } from "lucide-react";
 
 export const contactDetails = {
-  phone: "+91 73600 00121",
-  phoneHref: "tel:+917360000121",
+  phone: "08069160400",
+  phoneHref: "tel:08069160400",
   email: "info@uniworldvision.com",
   whatsappHref: "https://wa.me/917360000121?text=Hello%20Uniworld",
   offices: [
