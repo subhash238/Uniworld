@@ -133,6 +133,7 @@ export default function ContactPage() {
                   <div>
                     <h3 className="text-sm font-semibold text-[#1b2a4a]">{office.name}</h3>
                     <address className="mt-1 text-sm not-italic leading-6 text-slate-600">{office.address}</address>
+                    {office.contact && <p className="mt-1 text-sm text-slate-600">{office.contact}</p>}
                     <a href={office.mapsHref} target="_blank" rel="noopener noreferrer" aria-label={`Get directions to ${office.name}`} className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#b94e00] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B00]">Get directions <FiArrowUpRight size={13} aria-hidden="true" /></a>
                   </div>
                 </div>
