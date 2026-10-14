@@ -511,12 +511,7 @@ export default function Navbar() {
               >
                 Categories
               </Link> */}
-              <Link
-                href="/gallery"
-                className="relative py-4 text-[15px] font-medium text-[#3c444b] transition-colors after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-[#e31e24] after:transition-transform hover:text-[#e31e24] hover:after:scale-x-100"
-              >
-                Gallery
-              </Link>
+              
               {/* SUPPORT - CP PLUS STYLE DROPDOWN (positioned against the nav links row) */}
               <div
                 ref={supportMenuContainerRef}
