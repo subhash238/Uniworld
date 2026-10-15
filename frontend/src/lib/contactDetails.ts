@@ -18,5 +18,11 @@ export const contactDetails = {
       contact: "+91 8069160400",
       mapsHref: "https://www.google.com/maps/search/?api=1&query=Uniworld+Head+Office+Road+No+3+Azad+Nagar+Kankarbagh+Patna+800020",
     },
+     {
+      name: "Jharkhand Office",
+      address: "OPPOSITE KRISHNA APARTMENT, PEE PE COMPOUND, MAIN ROAD, RANCHI, JHARKHAND PIN: 834001",
+      contact: "+91 82358 57202",
+      mapsHref: "https://www.google.com/maps/place/23%C2%B021'18.0%22N+85%C2%B019'21.1%22E/@23.3549871,85.3199386,17z/data=!3m1!4b1!4m4!3m3!8m2!3d23.3549871!4d85.3225135?hl=en&entry=ttu&g_ep=EgoyMDI2MTAxMi4wIKXMDSoASAFQAw%3D%3D",
+    },
   ],
 };
