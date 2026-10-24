@@ -146,11 +146,11 @@ const defaultCategories: Category[] = [
 ];
 
 const distributionBrands = [
-  { name: "CP PLUS", url: "https://www.cpplusworld.com" },
-  { name: "Dahua", url: "https://www.dahuasecurity.com" },
-  { name: "Western Digital (WD)", url: "https://www.westerndigital.com" },
-  { name: "Hikvision", url: "https://www.hikvision.com" },
-  { name: "PARMA", url: "https://www.pramaindia.in/" },
+  { name: "CP PLUS", url: "https://www.cpplusworld.com", logo: "/brands/cpplus.png" },
+  { name: "Dahua", url: "https://www.dahuasecurity.com", logo: "/brands/dahua.png" },
+  { name: "Western Digital (WD)", url: "https://www.westerndigital.com", logo: "/brands/wd.png" },
+  { name: "Hikvision", url: "https://www.hikvision.com", logo: "/brands/hikvision.png" },
+  { name: "PARMA", url: "https://www.pramaindia.in/", logo: "/brands/parma.png" },
 ];
 
 export default function Navbar() {
