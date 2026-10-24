@@ -150,7 +150,7 @@ const distributionBrands = [
   { name: "Dahua", url: "https://www.dahuasecurity.com" },
   { name: "Western Digital (WD)", url: "https://www.westerndigital.com" },
   { name: "Hikvision", url: "https://www.hikvision.com" },
-  { name: "PARMA", url: "https://www.parma.co.in" },
+  { name: "PARMA", url: "https://www.pramaindia.in/" },
 ];
 
 export default function Navbar() {
