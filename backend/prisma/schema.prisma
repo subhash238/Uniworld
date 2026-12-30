@@ -176,8 +176,9 @@ model OfferItem {
 model SupportDownload {
   id        String   @id @default(uuid())
   title     String
-  type      String // support topic slug, e.g. "certificate", "firmware"
+  type      String // support topic slug, e.g. "certificate", "firmware", "support-software"
   section   String // heading on the public page, e.g. "CE/FCC/RoHS Certificates"
+  guide     String? // usage guide shown under the download on the public page
   fileUrl   String
   publicId  String
   fileName  String
@@ -200,4 +201,32 @@ model GalleryItem {
   order     Int      @default(0)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Event {
+  id          String       @id @default(uuid())
+  title       String
+  description String?
+  location    String?
+  eventDate   DateTime?
+  isActive    Boolean      @default(true)
+  order       Int          @default(0)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  media       EventMedia[]
+
+  @@index([isActive, order])
+}
+
+model EventMedia {
+  id        String   @id @default(uuid())
+  eventId   String
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  mediaType String // "image" or "video"
+  fileUrl   String
+  publicId  String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([eventId, order])
 }

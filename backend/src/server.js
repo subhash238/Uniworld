@@ -15,6 +15,7 @@ const contactRoutes = require("./routes/contactRoutes");
 const offerRoutes = require("./routes/offerRoutes");
 const supportDownloadRoutes = require("./routes/supportDownloadRoutes");
 const galleryRoutes = require("./routes/galleryRoutes");
+const eventRoutes = require("./routes/eventRoutes");
 
 const path = require("path");
 
@@ -58,6 +59,7 @@ app.use("/api/contact", contactRoutes);
 app.use("/api/offers", offerRoutes);
 app.use("/api/support-downloads", supportDownloadRoutes);
 app.use("/api/gallery", galleryRoutes);
+app.use("/api/events", eventRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {

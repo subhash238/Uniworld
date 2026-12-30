@@ -13,6 +13,7 @@ import {
 import DownloadSections from "./DownloadSections";
 import HddBandwidthCalculator from "./HddBandwidthCalculator";
 import LensCalculator from "./LensCalculator";
+import GalleryGrid from "../../gallery/GalleryGrid";
 
 interface Props {
   params: Promise<{ topic: string }>;
@@ -26,6 +27,25 @@ async function getDownloads(type: string): Promise<SupportDownload[]> {
     const res = await fetch(`${apiUrl}/support-downloads/public?type=${encodeURIComponent(type)}`, {
       cache: "no-store",
     });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+interface MarketingItem {
+  id: string;
+  title: string;
+  mediaType: string;
+  fileUrl: string;
+}
+
+async function getMarketingItems(): Promise<MarketingItem[]> {
+  try {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+    const res = await fetch(`${apiUrl}/gallery/public`, { cache: "no-store" });
     if (!res.ok) return [];
     const data = await res.json();
     return Array.isArray(data) ? data : [];
@@ -57,6 +77,7 @@ export default async function SupportTopicPage({ params }: Props) {
 
   const { group, link } = match;
   const downloads = isDownloadType(link.slug) ? await getDownloads(link.slug) : [];
+  const marketingItems = link.slug === "marketing" ? await getMarketingItems() : [];
   const whatsappHref = `https://wa.me/917360000121?text=${encodeURIComponent(
     `Hello Uniworld, I need ${link.title} for model: `
   )}`;
@@ -115,6 +136,54 @@ export default async function SupportTopicPage({ params }: Props) {
           <HddBandwidthCalculator />
         ) : link.slug === "lens-calculator" ? (
           <LensCalculator />
+        ) : link.slug === "marketing" ? (
+        <div className="space-y-6">
+          {marketingItems.length === 0 ? (
+            <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-7" aria-labelledby="support-topic-heading">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#e31e24]">{group.title}</p>
+              <h2 id="support-topic-heading" className="mt-1 text-xl font-bold text-[#1b2a4a] sm:text-2xl">{link.title}</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">{link.description}</p>
+              <div className="mt-6 rounded-lg border border-dashed border-slate-300 bg-[#f7f9fc] p-5 text-center">
+                <p className="font-medium text-slate-700">No marketing media yet</p>
+                <p className="mt-1 text-sm text-slate-500">Check back soon — we publish new marketing and media material here.</p>
+              </div>
+            </section>
+          ) : (
+            <>
+              <section aria-labelledby="support-topic-heading">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#e31e24]">{group.title}</p>
+                <h2 id="support-topic-heading" className="mt-1 text-xl font-bold text-[#1b2a4a] sm:text-2xl">{link.title}</h2>
+                <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">{link.description}</p>
+              </section>
+              <GalleryGrid items={marketingItems} />
+            </>
+          )}
+
+          <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-7">
+            <div className="rounded-lg border border-dashed border-slate-300 bg-[#f7f9fc] p-5">
+              <h3 className="text-base font-bold text-[#1b2a4a]">Looking for a specific asset?</h3>
+              <p className="mt-1 text-sm leading-6 text-slate-600">
+                Tell our team what marketing material you need and we will send it to you.
+              </p>
+              <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={`https://wa.me/917360000121?text=${encodeURIComponent("Hello Uniworld, I need marketing material: ")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#e31e24] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#c9181d]"
+                >
+                  <FiMessageCircle size={17} aria-hidden="true" /> Request on WhatsApp
+                </a>
+                <a
+                  href={`mailto:${contactDetails.email}?subject=${encodeURIComponent("Marketing material request")}`}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-bold text-[#1b2a4a] transition hover:border-[#1b2a4a]"
+                >
+                  <FiMail size={17} aria-hidden="true" /> Email us
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
         ) : (
         <div className="space-y-6">
         {downloads.length > 0 && <DownloadSections items={downloads} />}

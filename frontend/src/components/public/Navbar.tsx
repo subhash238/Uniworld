@@ -22,6 +22,7 @@ import {
   FaWhatsapp,
 } from "react-icons/fa6";
 import { supportGroups, supportHref } from "@/lib/supportLinks";
+import FounderMessageModal from "@/components/public/FounderMessage";
 
 interface SubCategory {
   id: string;
@@ -164,6 +165,8 @@ export default function Navbar() {
   const [showMobileSupport, setShowMobileSupport] = useState(false);
   const [showDistMenu, setShowDistMenu] = useState(false);
   const [showMobileDist, setShowMobileDist] = useState(false);
+  const [showAboutMenu, setShowAboutMenu] = useState(false);
+  const [showFounderMessage, setShowFounderMessage] = useState(false);
 
   const megaMenuTimeout = useRef<NodeJS.Timeout | null>(null);
   const megaMenuContainerRef = useRef<HTMLDivElement>(null);
@@ -171,6 +174,8 @@ export default function Navbar() {
   const supportMenuContainerRef = useRef<HTMLDivElement>(null);
   const distMenuTimeout = useRef<NodeJS.Timeout | null>(null);
   const distMenuContainerRef = useRef<HTMLDivElement>(null);
+  const aboutMenuTimeout = useRef<NodeJS.Timeout | null>(null);
+  const aboutMenuContainerRef = useRef<HTMLDivElement>(null);
 
   // Load categories from backend API
   useEffect(() => {
@@ -214,6 +219,12 @@ export default function Navbar() {
       ) {
         setShowDistMenu(false);
       }
+      if (
+        aboutMenuContainerRef.current &&
+        !aboutMenuContainerRef.current.contains(event.target as Node)
+      ) {
+        setShowAboutMenu(false);
+      }
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -221,6 +232,7 @@ export default function Navbar() {
         setShowMegaMenu(false);
         setShowSupportMenu(false);
         setShowDistMenu(false);
+        setShowAboutMenu(false);
       }
     };
 
@@ -276,6 +288,17 @@ export default function Navbar() {
     }, 200);
   };
 
+  const handleAboutMouseEnter = () => {
+    if (aboutMenuTimeout.current) clearTimeout(aboutMenuTimeout.current);
+    setShowAboutMenu(true);
+  };
+
+  const handleAboutMouseLeave = () => {
+    aboutMenuTimeout.current = setTimeout(() => {
+      setShowAboutMenu(false);
+    }, 200);
+  };
+
   // Determine active category
   const activeCat = categories.find((c) => c.id === activeCategoryId) || categories[0];
 
@@ -283,7 +306,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50">
       {/* Top Utility Bar */}
       <div className="border-b border-white/10 bg-[#232a2e] text-white">
-        <div className="mx-auto flex h-8 max-w-[1760px] items-center justify-between px-5 sm:px-8 2xl:px-10">
+        <div className="mx-auto flex h-8 max-w-7xl items-center justify-between px-5 sm:px-8">
           <div className="hidden items-center gap-5 xl:flex">
             <a
               href="https://www.facebook.com/share/19YQ2zX2nb/"
@@ -372,7 +395,7 @@ export default function Navbar() {
 
       {/* Main Navigation Bar */}
       <nav className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-[1760px] px-5 sm:px-8 2xl:px-10">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex h-[64px] items-center justify-between xl:h-[76px]">
             {/* Brand Logo */}
             <Link href="/" className="flex items-center outline-none focus:outline-none">
@@ -432,7 +455,7 @@ export default function Navbar() {
                     onMouseEnter={handleMouseEnter}
                     onMouseLeave={handleMouseLeave}
                   >
-                    <div className="mx-auto max-w-[1440px] px-6 sm:px-10 py-7">
+                    <div className="mx-auto max-w-7xl px-5 sm:px-8 py-7">
                       <div className="grid grid-cols-12 gap-8 min-h-[380px]">
                         {/* 1. LEFT COLUMN: Product Categories */}
                         <div className="col-span-12 md:col-span-3 border-r border-gray-100 pr-6">
@@ -662,12 +685,63 @@ export default function Navbar() {
               >
                 Contact
               </Link>
-              <Link
-                href="/about"
-                className="relative py-4 text-[15px] font-medium text-[#3c444b] transition-colors after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-[#e31e24] after:transition-transform hover:text-[#e31e24] hover:after:scale-x-100"
+              {/* ABOUT - hover dropdown */}
+              <div
+                ref={aboutMenuContainerRef}
+                className="relative"
+                onMouseEnter={handleAboutMouseEnter}
+                onMouseLeave={handleAboutMouseLeave}
               >
-                About
-              </Link>
+                <button
+                  type="button"
+                  onClick={() => setShowAboutMenu((prev) => !prev)}
+                  onFocus={handleAboutMouseEnter}
+                  className={`group relative flex items-center gap-1.5 py-4 text-[15px] font-medium transition-colors focus:outline-none ${
+                    showAboutMenu ? "text-[#e31e24]" : "text-[#3c444b] hover:text-[#e31e24]"
+                  }`}
+                  aria-expanded={showAboutMenu}
+                  aria-haspopup="true"
+                >
+                  <span>About</span>
+                  <FiChevronDown
+                    size={14}
+                    className={`transition-transform duration-200 ${
+                      showAboutMenu ? "rotate-180 text-[#e31e24]" : "text-gray-500 group-hover:text-[#e31e24]"
+                    }`}
+                  />
+                </button>
+
+                {showAboutMenu && (
+                  <div className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-[10px]">
+                    <div className="w-[240px] border-t-[3px] border-[#e31e24] bg-white px-5 py-4 shadow-[0_25px_60px_rgba(0,0,0,0.18)] animate-fadeIn">
+                      <h3 className="mb-2 text-[15px] font-bold tracking-tight text-gray-900">Know Uniworld</h3>
+                      <ul className="space-y-1">
+                        <li>
+                          <Link
+                            href="/about"
+                            onClick={() => setShowAboutMenu(false)}
+                            className="block rounded-md px-2 py-2 text-[13.5px] font-medium leading-snug text-[#4b5563] transition-colors hover:bg-gray-50 hover:text-[#e31e24]"
+                          >
+                            About Us
+                          </Link>
+                        </li>
+                        <li>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setShowAboutMenu(false);
+                              setShowFounderMessage(true);
+                            }}
+                            className="block w-full rounded-md px-2 py-2 text-left text-[13.5px] font-medium leading-snug text-[#4b5563] transition-colors hover:bg-gray-50 hover:text-[#e31e24]"
+                          >
+                            Founder&apos;s Message
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                )}
+              </div>
 
               <Link
                 href="/gallery"
@@ -735,6 +809,16 @@ export default function Navbar() {
               >
                 About
               </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsOpen(false);
+                  setShowFounderMessage(true);
+                }}
+                className="block w-full border-b border-white/10 px-3 py-3 text-left text-sm font-semibold text-white/85 transition-colors hover:text-[#f5a55f]"
+              >
+                Founder&apos;s Message
+              </button>
               <button
                 type="button"
                 onClick={() => setShowMobileCategories((visible) => !visible)}
@@ -858,6 +942,7 @@ export default function Navbar() {
           )}
         </div>
       </nav>
+      <FounderMessageModal open={showFounderMessage} onClose={() => setShowFounderMessage(false)} />
     </header>
   );
 }

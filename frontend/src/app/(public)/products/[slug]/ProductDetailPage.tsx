@@ -6,6 +6,8 @@ import Image from "next/image";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import api from "@/lib/api";
+import BisBadge from "@/components/public/BisBadge";
+import { isAhdProduct } from "@/lib/bis";
 import {
   FiCamera,
   FiChevronRight,
@@ -43,6 +45,7 @@ interface RelatedProduct {
   id: string;
   name: string;
   slug: string;
+  sku?: string | null;
   price: number;
   images: { url: string }[];
   category: { name: string };
@@ -176,7 +179,7 @@ export default function ProductDetailPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-[1320px] px-5 py-16 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="h-[520px] animate-pulse rounded-[28px] bg-white/80 lg:col-span-6" />
           <div className="space-y-4 lg:col-span-6">
@@ -213,7 +216,7 @@ export default function ProductDetailPage() {
 
   return (
     <div className="pb-20">
-      <div className="mx-auto max-w-[1320px] px-5 py-8 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
         <nav aria-label="Breadcrumb" className="mb-8">
           <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-slate-500">
             <li>
@@ -316,6 +319,7 @@ export default function ProductDetailPage() {
                   SKU <span className="text-[#1B2A4A]">{product.sku}</span>
                 </span>
               )}
+              {isAhdProduct(product) && <BisBadge size="lg" />}
               <span
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold ${
                   product.stock > 0
@@ -556,6 +560,12 @@ export default function ProductDetailPage() {
                       </div>
                     )}
                   </div>
+                  {(item.sku || isAhdProduct(item)) && (
+                    <div className="mt-1 flex items-center gap-2">
+                      {item.sku && <p className="text-[11px] font-bold uppercase tracking-wide text-blue-700">SKU: {item.sku}</p>}
+                      {isAhdProduct(item) && <BisBadge />}
+                    </div>
+                  )}
                   <p className="line-clamp-2 text-sm font-bold text-[#1B2A4A] group-hover:text-[#FF6B00]">
                     {item.name}
                   </p>

@@ -5,6 +5,8 @@ import { useParams, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import api from "@/lib/api";
+import BisBadge from "@/components/public/BisBadge";
+import { isAhdProduct } from "@/lib/bis";
 import { FiCamera, FiSearch, FiChevronDown, FiChevronRight } from "react-icons/fi";
 
 interface Product {
@@ -12,6 +14,7 @@ interface Product {
   name: string;
   slug: string;
   description?: string;
+  sku?: string | null;
   price: number;
   mrp?: number;
   images: { url: string }[];
@@ -128,7 +131,7 @@ export default function CategoryDetailPage() {
 
   if (!category) {
     return (
-      <div className="container mx-auto px-4 py-20 text-center">
+      <div className="mx-auto max-w-7xl px-5 py-20 text-center sm:px-8">
         <p className="text-gray-500 text-lg">Category not found</p>
         <Link href="/products" className="mt-4 inline-block text-blue-600 font-medium hover:underline">
           &larr; Back to Products
@@ -353,6 +356,12 @@ export default function CategoryDetailPage() {
 
                     {/* Product Name (Bold CP PLUS Model Code Style) */}
                     <div className="mt-4 w-full">
+                      {(product.sku || isAhdProduct({ category, subCategory: product.subCategory })) && (
+                        <div className="mt-1 flex items-center gap-2">
+                          {product.sku && <p className="text-[11px] font-bold uppercase tracking-wide text-blue-700">SKU: {product.sku}</p>}
+                          {isAhdProduct({ category, subCategory: product.subCategory }) && <BisBadge />}
+                        </div>
+                      )}
                       <h3 className="text-[14px] font-semibold text-gray-800 leading-snug line-clamp-2 transition-colors group-hover:text-blue-600">
                         {product.name}
                       </h3>

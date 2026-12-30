@@ -34,14 +34,14 @@ export default function DealersPage() {
 
   if (loading) {
     return (
-      <div className="container mx-auto px-4 py-20 text-center">
+      <div className="mx-auto max-w-7xl px-5 py-20 text-center sm:px-8">
         <div className="inline-block w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
       <h1 className="text-3xl font-bold mb-8">Our Authorized Dealers &amp; Distributors in Bihar</h1>
 
       <section className="mb-10 overflow-hidden rounded-2xl bg-[#101d33] text-white">
@@ -66,7 +66,7 @@ export default function DealersPage() {
               <h3 className="text-lg font-bold">Dealer registration form</h3>
               <p className="mt-1.5 text-sm leading-6 text-slate-300">Credit application for a business account (PDF).</p>
               <a
-                href="/downloads/dealer-registration-form.pdf"
+                href="/downloads/Uniworld-Vision-Dealer-Registration-Fillable.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#e31e24] px-5 text-sm font-bold text-white transition hover:bg-[#c9181d]"

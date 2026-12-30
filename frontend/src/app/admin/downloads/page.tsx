@@ -4,13 +4,14 @@ import { useEffect, useMemo, useState } from "react";
 import api from "@/lib/api";
 import toast from "react-hot-toast";
 import { FiDownload, FiEdit2, FiExternalLink, FiPlus, FiTrash2, FiX } from "react-icons/fi";
-import { downloadTypes, formatFileSize } from "@/lib/supportLinks";
+import { adminDownloadTypes, formatFileSize } from "@/lib/supportLinks";
 
 interface DownloadItem {
   id: string;
   title: string;
   type: string;
   section: string;
+  guide: string | null;
   fileUrl: string;
   fileName: string;
   fileSize: number;
@@ -22,11 +23,12 @@ const emptyForm = {
   title: "",
   type: "certificate",
   section: "",
+  guide: "",
   order: "0",
   isActive: true,
 };
 
-const typeLabel = (slug: string) => downloadTypes.find((type) => type.slug === slug)?.title ?? slug;
+const typeLabel = (slug: string) => adminDownloadTypes.find((type) => type.slug === slug)?.title ?? slug;
 
 export default function AdminDownloadsPage() {
   const [items, setItems] = useState<DownloadItem[]>([]);
@@ -80,6 +82,7 @@ export default function AdminDownloadsPage() {
       title: item.title,
       type: item.type,
       section: item.section,
+      guide: item.guide || "",
       order: String(item.order),
       isActive: item.isActive,
     });
@@ -98,6 +101,7 @@ export default function AdminDownloadsPage() {
     formData.append("title", form.title.trim());
     formData.append("type", form.type);
     formData.append("section", form.section.trim());
+    formData.append("guide", form.guide.trim());
     formData.append("order", form.order);
     formData.append("isActive", String(form.isActive));
     if (file) formData.append("file", file);
@@ -138,7 +142,7 @@ export default function AdminDownloadsPage() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Support Downloads</h1>
-          <p className="mt-1 text-sm text-slate-500">Upload certificates, firmware, manuals and software shown under Support → Download.</p>
+          <p className="mt-1 text-sm text-slate-500">Upload certificates, firmware, manuals and software shown under Support → Download, and support software with guides under Support → Tools → Support Software.</p>
         </div>
         <button
           type="button"
@@ -165,7 +169,7 @@ export default function AdminDownloadsPage() {
             <label className="text-sm font-medium text-slate-700">
               Type <span className="text-red-600">*</span>
               <select value={form.type} onChange={(event) => setForm({ ...form, type: event.target.value })} className="mt-1.5 h-10 w-full border border-slate-300 bg-white px-3 font-normal outline-none focus:border-primary">
-                {downloadTypes.map((type) => (
+                {adminDownloadTypes.map((type) => (
                   <option key={type.slug} value={type.slug}>{type.title}</option>
                 ))}
               </select>
@@ -190,6 +194,10 @@ export default function AdminDownloadsPage() {
               <input type="checkbox" checked={form.isActive} onChange={(event) => setForm({ ...form, isActive: event.target.checked })} className="h-4 w-4 accent-primary" />
               Visible on website
             </label>
+            <label className="text-sm font-medium text-slate-700 sm:col-span-2">
+              Usage guide <span className="font-normal text-slate-500">(optional — shown under the download on the website)</span>
+              <textarea rows={4} maxLength={2000} value={form.guide} onChange={(event) => setForm({ ...form, guide: event.target.value })} placeholder={"e.g. 1. Install the software.\n2. Sign in with your dealer account.\n3. Open Live View and add your cameras."} className="mt-1.5 w-full border border-slate-300 px-3 py-2 font-normal outline-none focus:border-primary" />
+            </label>
           </div>
 
           <div className="mt-5 flex gap-2">
@@ -202,7 +210,7 @@ export default function AdminDownloadsPage() {
       )}
 
       <div className="mb-4 flex flex-wrap gap-2">
-        {[{ slug: "all", title: "All" }, ...downloadTypes].map((type) => {
+        {[{ slug: "all", title: "All" }, ...adminDownloadTypes].map((type) => {
           const count = type.slug === "all" ? items.length : items.filter((item) => item.type === type.slug).length;
           return (
             <button

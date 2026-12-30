@@ -4,6 +4,8 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import api from "@/lib/api";
+import BisBadge from "@/components/public/BisBadge";
+import { isAhdProduct } from "@/lib/bis";
 import {
   FiShield,
   FiCamera,
@@ -31,6 +33,7 @@ interface Product {
   name: string;
   slug: string;
   description?: string;
+  sku?: string | null;
   price: number;
   mrp?: number;
   images: { url: string }[];
@@ -530,6 +533,12 @@ export default function HomePage() {
                   {/* Product Details Area (Centered CP PLUS Layout) */}
                   <div className="flex flex-col items-center justify-start px-3.5 pt-1 text-center">
                     {/* Model / Product Name (Bold CP PLUS style) */}
+                    {(product.sku || isAhdProduct(product)) && (
+                      <div className="mt-1 flex w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-1">
+                        {product.sku && <p className="text-[10px] font-bold tracking-wide text-blue-700">SKU: {product.sku}</p>}
+                        {isAhdProduct(product) && <BisBadge />}
+                      </div>
+                    )}
                     <h3 className="w-full text-[13px] font-semibold text-gray-800 leading-snug line-clamp-2 transition-colors group-hover:text-blue-600">
                       {product.name}
                     </h3>
@@ -602,6 +611,12 @@ export default function HomePage() {
                           <Image src={product.images[0]?.url || "/images/security-camera.svg"} alt={product.images[0]?.url ? product.name : "Security product illustration"} fill sizes="(max-width: 420px) 80vw, (max-width: 1280px) 40vw, 260px" className="object-contain p-4 transition-transform duration-500 group-hover:scale-105" />
                         </div>
                         <p className="mt-4 text-[10px] font-semibold uppercase tracking-wider text-slate-500">{product.category?.name}</p>
+                        {(product.sku || isAhdProduct(product)) && (
+                          <div className="mt-1 flex items-center gap-2">
+                            {product.sku && <p className="text-[11px] font-bold uppercase tracking-wide text-blue-700">SKU: {product.sku}</p>}
+                            {isAhdProduct(product) && <BisBadge />}
+                          </div>
+                        )}
                         <h4 className="mt-1 line-clamp-2 text-sm font-semibold leading-5 text-[#1b2a4a]">{product.name}</h4>
                         <span className="mt-auto inline-flex items-center gap-1 pt-4 text-xs font-semibold text-[#b94e00]">View product <FiArrowUpRight aria-hidden="true" /></span>
                       </Link>
@@ -758,6 +773,12 @@ export default function HomePage() {
                     <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#FF6B00]">
                       {product.category.name}
                     </p>
+                    {(product.sku || isAhdProduct(product)) && (
+                      <div className="mb-1 flex items-center gap-2">
+                        {product.sku && <p className="text-xs font-bold uppercase tracking-wide text-blue-700">SKU: {product.sku}</p>}
+                        {isAhdProduct(product) && <BisBadge />}
+                      </div>
+                    )}
                     <h3 className="mb-3 line-clamp-2 text-base font-bold text-[#0f172a]">
                       {product.name}
                     </h3>

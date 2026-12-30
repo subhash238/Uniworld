@@ -48,6 +48,12 @@ export default function DownloadSections({ items }: { items: SupportDownload[] }
                   >
                     Download <FiDownload size={14} aria-hidden="true" />
                   </a>
+                  {file.guide && (
+                    <div className="mt-3 rounded-lg border border-slate-200 bg-[#f7f9fc] p-3">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#e31e24]">How to use</p>
+                      <p className="mt-1.5 whitespace-pre-line text-xs leading-5 text-slate-600">{file.guide}</p>
+                    </div>
+                  )}
                 </article>
               ))}
             </div>

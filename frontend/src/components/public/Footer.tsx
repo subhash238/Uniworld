@@ -29,7 +29,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#172027] text-slate-300">
       {pathname !== "/contact" && pathname !== "/support" && <section className="border-y border-slate-200 bg-[#f1f3f4] text-[#243240]">
-        <div className="container mx-auto px-4 py-8 sm:px-6 md:py-10">
+        <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 md:py-10">
           <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c76a36]">Support &amp; enquiries</p>
@@ -78,7 +78,7 @@ export default function Footer() {
         </div>
       </section>}
 
-      <div className="container mx-auto px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-8 py-10 sm:grid-cols-2 sm:gap-8 md:py-12 lg:grid-cols-[1.3fr_0.7fr_0.8fr_0.9fr_1.1fr] lg:gap-8 lg:py-14">
           <div>
             <Image src="/images/logo-nav.jpeg" alt="Uniworld" width={220} height={70} className="mb-5 h-14 w-auto bg-white p-1" unoptimized />

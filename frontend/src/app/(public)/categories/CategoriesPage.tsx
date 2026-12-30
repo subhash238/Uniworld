@@ -36,14 +36,14 @@ export default function CategoriesPage() {
 
   if (loading) {
     return (
-      <div className="container mx-auto px-4 py-20 text-center">
+      <div className="mx-auto max-w-7xl px-5 py-20 text-center sm:px-8">
         <div className="inline-block w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
       <h1 className="text-3xl font-bold mb-8">Security Product Categories</h1>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">

@@ -103,8 +103,8 @@ export default function AdminGalleryPage() {
     <div className="mx-auto max-w-6xl">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Gallery</h1>
-          <p className="mt-1 text-sm text-slate-500">Photos and videos shown on the public Gallery page.</p>
+          <h1 className="text-2xl font-bold text-slate-900">Marketing &amp; Media</h1>
+          <p className="mt-1 text-sm text-slate-500">Photos and videos shown on the public Marketing &amp; Media page (Support → Download → Marketing &amp; Media).</p>
         </div>
         <button
           type="button"
@@ -126,7 +126,7 @@ export default function AdminGalleryPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="text-sm font-medium text-slate-700">
               Title <span className="text-red-600">*</span>
-              <input required maxLength={140} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="e.g. Office CCTV installation" className="mt-1.5 h-10 w-full border border-slate-300 px-3 font-normal outline-none focus:border-primary" />
+              <input required maxLength={140} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="e.g. Dealer meet Patna 2026" className="mt-1.5 h-10 w-full border border-slate-300 px-3 font-normal outline-none focus:border-primary" />
             </label>
             <label className="text-sm font-medium text-slate-700">
               Display order
@@ -158,7 +158,7 @@ export default function AdminGalleryPage() {
         <div className="border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
           <FiImage className="mx-auto mb-3 text-slate-400" size={26} />
           <p className="font-medium text-slate-700">No media yet</p>
-          <p className="mt-1 text-sm text-slate-500">Upload photos or videos to show them on the Gallery page.</p>
+          <p className="mt-1 text-sm text-slate-500">Upload photos or videos to show them on the Marketing &amp; Media page.</p>
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

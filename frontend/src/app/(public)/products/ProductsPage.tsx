@@ -5,6 +5,8 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import api from "@/lib/api";
+import BisBadge from "@/components/public/BisBadge";
+import { isAhdProduct } from "@/lib/bis";
 import { FiArrowRight, FiCamera, FiSearch, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
 interface Product {
@@ -12,6 +14,7 @@ interface Product {
   name: string;
   slug: string;
   description?: string;
+  sku?: string | null;
   price: number;
   mrp?: number;
   images: { url: string }[];
@@ -280,12 +283,20 @@ export default function ProductsPage() {
                     href={`/products/${product.slug}`}
                     className="group flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-3 transition-shadow hover:border-slate-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B00]"
                   >
-                    <ProductImage src={product.images?.[0]?.url} name={product.name} />
+                    <div className="relative">
+                      <ProductImage src={product.images?.[0]?.url} name={product.name} />
+                    </div>
                     <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
                       <div className="mb-2 flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-[#b94e00]">
                         <span className="truncate">{product.category?.name}</span>
                         {product.isFeatured && <span className="shrink-0 rounded-full bg-[#fff4ec] px-2 py-1 text-[10px] normal-case tracking-normal">Featured</span>}
                       </div>
+                      {(product.sku || isAhdProduct(product)) && (
+                        <div className="mt-1 flex items-center gap-2">
+                          {product.sku && <p className="text-xs font-bold uppercase tracking-wide text-blue-700">SKU: {product.sku}</p>}
+                          {isAhdProduct(product) && <BisBadge />}
+                        </div>
+                      )}
                       <h3 className="line-clamp-2 text-base font-bold leading-6 text-[#1b2a4a]">{product.name}</h3>
                       {product.description && <p className="mt-2 line-clamp-2 text-sm leading-5 text-slate-600">{product.description}</p>}
                       {product.price > 0 && (

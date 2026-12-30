@@ -9,6 +9,7 @@ const DOWNLOAD_TYPES = [
   "certificate",
   "sira-certificate",
   "brochure",
+  "support-software",
 ];
 
 const orderBy = [{ section: "asc" }, { order: "asc" }, { createdAt: "desc" }];
@@ -40,7 +41,7 @@ const getPublicDownloads = async (req, res) => {
     const type = text(req.query.type);
     const items = await prisma.supportDownload.findMany({
       where: { isActive: true, ...(type ? { type } : {}) },
-      select: { id: true, title: true, type: true, section: true, fileUrl: true, fileName: true, fileSize: true },
+      select: { id: true, title: true, type: true, section: true, guide: true, fileUrl: true, fileName: true, fileSize: true },
       orderBy,
     });
     res.json(items);
@@ -80,6 +81,7 @@ const createDownload = async (req, res) => {
         title,
         type,
         section,
+        guide: text(req.body.guide) || null,
         fileUrl: fileUrlFor(req, req.file.filename),
         publicId: req.file.filename,
         fileName: req.file.originalname,
@@ -119,6 +121,7 @@ const updateDownload = async (req, res) => {
       if (!section) return res.status(400).json({ message: "Section is required" });
       data.section = section;
     }
+    if (req.body.guide !== undefined) data.guide = text(req.body.guide) || null;
     if (req.body.isActive !== undefined) data.isActive = req.body.isActive !== "false";
     if (req.body.order !== undefined) {
       const order = Number.parseInt(req.body.order, 10);
